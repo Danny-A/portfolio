@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@layer base {
+  :root {
+    --shadow-color: 0deg 0% 74%;
+    font-feature-settings: 'liga' on;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    font-variant-ligatures: common-ligatures;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@theme {
+  --color-primary: #2a3537;
+  --color-primary-400: #f08080;
+  --color-primary-700: #ff4500;
+  --color-secondary: #7e5bef;
+  --color-green-400: #41985b;
+  --color-green-950: #132411;
+  --color-gray-100: #dcdcdc;
+  --color-gray-200: #848484;
+  --color-gray-950: #121212;
+  --color-navigation: rgba(230, 228, 220, 0.5);
+
+  --shadow-elevation-high:
+    0.5px 0.5px 0.7px hsl(var(--shadow-color) / 0.029), 1.2px 1.2px 1.6px -0.5px hsl(var(--shadow-color) / 0.027),
+    2.2px 2.1px 2.9px -0.9px hsl(var(--shadow-color) / 0.025),
+    3.7px 3.6px 4.8px -1.4px hsl(var(--shadow-color) / 0.023), 6.2px 6px 8.1px -1.9px hsl(var(--shadow-color) / 0.2),
+    10px 9.8px 13.1px -2.3px hsl(var(--shadow-color) / 0.018),
+    15.6px 15.2px 20.4px -2.8px hsl(var(--shadow-color) / 0.016),
+    23.3px 22.7px 30.5px -3.3px hsl(var(--shadow-color) / 0.014),
+    33.5px 32.7px 43.9px -3.7px hsl(var(--shadow-color) / 0.01);
+}
+
+body {
+  background-color: var(--color-slate-100);
+  font-family: var(--font-moderat-regular);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-moderat-medium);
+}
+
+b, strong {
+  font-family: var(--font-moderat-medium);
+}
+
+/* Shiki syntax highlighting styles */
+.shiki {
+  padding: 1rem;
+  border-radius: 0.375rem;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.shiki code {
+  display: block;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.shiki .line {
+  white-space: pre;
+}
+
+/* Fallback code blocks (when highlighting fails) */
+pre code {
+  white-space: pre;
+  tab-size: 2;
+  display: block;
+}
+
+/* Content from the CMS rich text editor */
+.richtext {
+  p {
+    @apply mb-4 last:mb-0;
+  }
+  h2 {
+    @apply mb-3 text-2xl font-bold;
+  }
+  h3 {
+    @apply mb-3 text-xl font-bold;
+  }
+  h4 {
+    @apply mb-2 text-lg font-bold;
+  }
+  ul {
+    @apply mb-4 list-outside list-disc space-y-1 pl-5;
+  }
+  ol {
+    @apply mb-4 list-outside list-decimal space-y-1 pl-5;
+  }
+  li p {
+    @apply mb-0;
+  }
+  blockquote {
+    @apply mb-4 border-l-4 border-gray-200 pl-4 italic;
+  }
+  hr {
+    @apply my-6 border-gray-100;
+  }
+  a {
+    @apply text-blue-600 underline hover:text-blue-800;
+  }
+  :not(pre) > code {
+    @apply rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-800;
+  }
+}

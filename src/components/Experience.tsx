@@ -1,5 +1,3 @@
-import { Document } from '@contentful/rich-text-types';
-
 import Heading from '~/components/Heading';
 import RichText from '~/components/RichText';
 import Text from '~/components/Text';
@@ -11,10 +9,19 @@ interface ExperienceBlockProps {
   startdate: string;
   enddate?: string | null;
   title: string;
-  description?: Document;
+  description?: object | null;
+  technologies?: string[] | null;
 }
 
-const ExperienceBlock = ({ role, location, startdate, enddate, title, description }: ExperienceBlockProps) => {
+const ExperienceBlock = ({
+  role,
+  location,
+  startdate,
+  enddate,
+  title,
+  description,
+  technologies,
+}: ExperienceBlockProps) => {
   const formattedStartDate = formatDate(startdate);
   const formattedEndDate = enddate ? formatDate(enddate) : 'Nu';
 
@@ -41,8 +48,14 @@ const ExperienceBlock = ({ role, location, startdate, enddate, title, descriptio
 
       {description && (
         <div className="mt-4">
-          <RichText document={description} />
+          <RichText data={description} />
         </div>
+      )}
+
+      {technologies && technologies.length > 0 && (
+        <Text size="sm" className="mt-4">
+          Technologieën: {technologies.join(', ')}
+        </Text>
       )}
     </section>
   );

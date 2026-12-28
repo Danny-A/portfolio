@@ -30,7 +30,17 @@ const baseConfig = [
 
 const eslintConfig = [
   ...nextConfig,
-  { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts', 'coverage/**'] },
+  {
+    ignores: [
+      '.next/**',
+      'node_modules/**',
+      'next-env.d.ts',
+      'coverage/**',
+      'src/migrations/**',
+      'src/payload-types.ts',
+      'src/app/(payload)/**',
+    ],
+  },
   ...baseConfig,
   eslintConfigPrettier,
   eslintPluginPrettierRecommended,
