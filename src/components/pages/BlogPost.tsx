@@ -3,42 +3,26 @@ import striptags from 'striptags';
 
 import Heading from '~/components/Heading';
 import RichText from '~/components/RichText';
-import type { BlogPostEntry } from '~/types';
+import type { LocalizedPost } from '~/lib/cms/queries';
 import { formatDateFull } from '~/utils/formatDateFull';
 
-type Props = {
-  blogPostEntry: BlogPostEntry;
-  alternatives: { locale: string; slug: string }[];
-  currentLocale: string;
+type Props = LocalizedPost & {
+  author: string;
 };
 
 // Helper to sanitize text by stripping all HTML tags
-const sanitizeText = (text: string | undefined): string | undefined => {
-  if (!text) return text;
-  return striptags(text);
-};
+const sanitizeText = (text: string) => striptags(text);
 
-export default function BlogPostPage({ blogPostEntry, alternatives, currentLocale }: Props) {
-  const { fields } = blogPostEntry;
-
+export default function BlogPostPage({ post, locale, alternatives, author }: Props) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: sanitizeText(fields.title),
-    datePublished: fields.publishedDate,
-    author: {
-      '@type': 'Person',
-      name: sanitizeText(fields.author?.fields?.name),
-    },
+    headline: sanitizeText(post.title),
+    datePublished: post.publishedAt,
+    author: { '@type': 'Person', name: sanitizeText(author) },
   };
 
-  // Filter out current locale and prepare language switcher
-  const otherLocales = alternatives.filter(alt => {
-    if (currentLocale === 'en-US' || currentLocale === 'en' || currentLocale === 'en-GB') {
-      return alt.locale === 'nl';
-    }
-    return alt.locale === 'en-US';
-  });
+  const otherLocales = alternatives.filter(alt => alt.locale !== locale);
 
   return (
     <div className="mx-auto max-w-2xl px-4">
@@ -63,35 +47,28 @@ export default function BlogPostPage({ blogPostEntry, alternatives, currentLocal
           </div>
         )}
       </div>
-      <article
-        lang={currentLocale === 'en-US' || currentLocale === 'en' || currentLocale === 'en-GB' ? 'en' : 'nl'}
-        className="flex flex-col gap-8">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        {fields.title && (
-          <div className="flex flex-col gap-4">
-            <Heading as="h1" size="3xl">
-              {fields.title}
-            </Heading>
+      <article lang={locale === 'en-US' ? 'en' : 'nl'} className="flex flex-col gap-8">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        />
+        <div className="flex flex-col gap-4">
+          <Heading as="h1" size="3xl">
+            {post.title}
+          </Heading>
 
-            {fields.shortDescription && <p className="text-lg text-gray-700">{fields.shortDescription}</p>}
+          {post.excerpt && <p className="text-lg text-gray-700">{post.excerpt}</p>}
 
-            <div className="flex items-center gap-4 text-sm text-gray-600">
-              {fields.publishedDate && <time>{formatDateFull(fields.publishedDate)}</time>}
-              {fields.author?.fields?.name && (
-                <>
-                  <span>•</span>
-                  <span>{fields.author.fields.name}</span>
-                </>
-              )}
-            </div>
+          <div className="flex items-center gap-4 text-sm text-gray-600">
+            <time dateTime={post.publishedAt}>{formatDateFull(post.publishedAt)}</time>
+            <span>•</span>
+            <span>{author}</span>
           </div>
-        )}
+        </div>
 
-        {fields.content && (
-          <div className="rounded-md bg-white p-8 shadow-elevation-high">
-            <RichText document={fields.content} />
-          </div>
-        )}
+        <div className="rounded-md bg-white p-8 shadow-elevation-high">
+          <RichText data={post.content} />
+        </div>
       </article>
     </div>
   );

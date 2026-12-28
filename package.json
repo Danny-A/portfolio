@@ -8,19 +8,28 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap"
   },
   "dependencies": {
-    "@contentful/rich-text-react-renderer": "^16.2.2",
-    "@contentful/rich-text-types": "^17.2.7",
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/live-preview-react": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/plugin-seo": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/translations": "3.97.0",
     "@tailwindcss/postcss": "^4.3.5",
     "classnames": "^2.5.1",
-    "contentful": "^11.12.10",
     "date-fns": "^4.4.0",
+    "graphql": "^16.15.0",
     "motion": "^14.14.0",
     "next": "^16.4.6",
+    "payload": "3.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "shiki": "^3.21.0",
     "striptags": "^3.2.0",
     "tailwind-merge": "^3.7.0",
@@ -39,7 +48,7 @@
     "@vitejs/plugin-react": "^5.1.0",
     "@vitest/coverage-v8": "^4.1.12",
     "autoprefixer": "^10.6.2",
-    "contentful-management": "^12.13.0",
+    "contentful": "^11.12.10",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",
@@ -56,6 +65,7 @@
     "vitest": "^4.1.12"
   },
   "engines": {
-    "node": "24.x"
-  }
+    "node": ">=24.22.3"
+  },
+  "type": "module"
 }

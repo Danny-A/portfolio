@@ -5,3 +5,8 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+
+# Patched versions of transitive dependencies of Payload
+overrides:
+  happy-dom: ^21.0.4
+  dompurify: ^3.5.0

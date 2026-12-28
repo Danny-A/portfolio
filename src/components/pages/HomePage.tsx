@@ -2,57 +2,55 @@ import AvailabilityBadge from '~/components/AvailabilityBadge';
 import Heading from '~/components/Heading';
 import RichText from '~/components/RichText';
 import Text from '~/components/Text';
-import type { HomePageEntry, SiteSettingsEntry } from '~/types';
+import type { Home, SiteSetting } from '~/payload-types';
 
 type Props = {
-  entry: HomePageEntry;
-  siteSettings: SiteSettingsEntry;
+  page: Home;
+  settings: SiteSetting;
 };
 
-export default function HomePage({ entry, siteSettings }: Props) {
-  const { fields } = entry;
-
+export default function HomePage({ page, settings }: Props) {
   return (
     <section className="mx-auto max-w-xl px-4">
       <div className="flex flex-col gap-4 rounded-md bg-white p-8 shadow-elevation-high">
-        {siteSettings.fields.availableFrom && <AvailabilityBadge availableFrom={siteSettings.fields.availableFrom} />}
-        {fields.title && (
+        {settings.availableFrom && <AvailabilityBadge availableFrom={settings.availableFrom} />}
+        {page.title && (
           <Heading as="h1" size="3xl">
-            {fields.title}
+            {page.title}
           </Heading>
         )}
-        {fields.subtitle && (
+        {page.subtitle && (
           <Heading as="h2" size="2xl" color="secondary">
-            {fields.subtitle}
+            {page.subtitle}
           </Heading>
         )}
 
-        {fields.description && <RichText document={fields.description} />}
+        <RichText data={page.intro} />
 
-        {fields.stack && (
+        {page.stack && page.stack.length > 0 && (
           <span>
             <Text color="secondary" size="sm">
               Huidige stack:
             </Text>
-            <Text>{fields.stack}</Text>
+            <Text>{page.stack.join(', ')}</Text>
           </span>
         )}
 
-        {fields.workArea && (
+        {settings.workArea && (
           <span>
             <Text color="secondary" size="sm">
               Werkgebied:
             </Text>
-            <Text>{fields.workArea}</Text>
+            <Text>{settings.workArea}</Text>
           </span>
         )}
 
-        {fields.availableFor && (
+        {settings.availableFor && (
           <span>
             <Text color="secondary" size="sm">
               Beschikbaar voor:
             </Text>
-            <Text>{fields.availableFor}</Text>
+            <Text>{settings.availableFor}</Text>
           </span>
         )}
       </div>
